@@ -1,0 +1,728 @@
+‏<!DOCTYPE html>
+‏<html lang="ar" dir="rtl">
+‏<head>
+‏<meta charset="UTF-8" />
+‏<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+‏<title>SKYROOF | سكاي روف</title>
+‏<link rel="preconnect" href="https://fonts.googleapis.com">
+‏<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+‏<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+‏<style>
+  /* ======================= الألوان ======================= */
+‏  :root{
+‏    --bg:        #0a0c16;
+‏    --bg-2:      #10132a;
+‏    --card:      rgba(255,255,255,0.04);
+‏    --card-line: rgba(255,255,255,0.08);
+‏    --gold:      #f5b942;
+‏    --gold-2:    #ffd166;
+‏    --purple:    #7c5cff;
+‏    --cyan:      #4fd1ff;
+‏    --text:      #e8e9f0;
+‏    --muted:     #9aa0b8;
+‏    --radius:    18px;
+  }
+
+‏  *{ box-sizing:border-box; margin:0; padding:0; }
+
+‏  html{
+‏    scroll-behavior:smooth;
+  }
+
+‏  body{
+‏    font-family:'Cairo','Poppins',sans-serif;
+‏    background:
+‏      radial-gradient(1200px 800px at 80% -10%, #1a1d3a 0%, transparent 60%),
+‏      radial-gradient(1000px 700px at -10% 30%, #1b1440 0%, transparent 55%),
+‏      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+‏    color:var(--text);
+‏    min-height:100vh;
+‏    overflow-x:hidden;
+‏    position:relative;
+  }
+
+  /* ======================= خلفية متحركة ======================= */
+‏  #stars{
+‏    position:fixed;
+‏    inset:0;
+‏    pointer-events:none;
+‏    z-index:0;
+  }
+‏  #stars span{
+‏    position:fixed;
+‏    background:#fff;
+‏    border-radius:50%;
+‏    animation:twinkle 3.5s infinite ease-in-out;
+  }
+‏  @keyframes twinkle{
+‏    0%,100%{ opacity:.15; transform:scale(.8); }
+‏    50%    { opacity:.95; transform:scale(1.2); }
+  }
+
+‏  .bg-blob{
+‏    position:fixed;
+‏    border-radius:50%;
+‏    filter:blur(110px);
+‏    opacity:.35;
+‏    pointer-events:none;
+‏    z-index:0;
+‏    will-change:transform;
+  }
+‏  .blob-1{ width:520px; height:520px; background:#7c5cff; top:-120px; left:-120px; }
+‏  .blob-2{ width:460px; height:460px; background:#f5b942; top:40%;  right:-140px; opacity:.28; }
+‏  .blob-3{ width:600px; height:600px; background:#4fd1ff; bottom:-200px; left:30%; opacity:.22; }
+‏  .blob-4{ width:380px; height:380px; background:#ff5c8a; top:70%;  left:-80px; opacity:.18; }
+
+  /* ======================= شريط تقدم السكرول ======================= */
+‏  #progress{
+‏    position:fixed;
+‏    top:0; left:0;
+‏    height:3px;
+‏    width:0%;
+‏    background:linear-gradient(90deg, var(--purple), var(--gold));
+‏    z-index:100;
+‏    transition:width .08s linear;
+  }
+
+  /* ======================= الهيدر ======================= */
+‏  .header{
+‏    position:fixed;
+‏    top:0; left:0; right:0;
+‏    z-index:50;
+‏    display:flex;
+‏    justify-content:space-between;
+‏    align-items:center;
+‏    padding:14px 26px;
+‏    background:rgba(10,12,22,0.55);
+‏    backdrop-filter:blur(14px);
+‏    -webkit-backdrop-filter:blur(14px);
+‏    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+
+‏  .logo{
+‏    font-family:'Poppins',sans-serif;
+‏    font-weight:800;
+‏    font-size:1.35rem;
+‏    letter-spacing:3px;
+‏    color:var(--gold);
+‏    text-decoration:none;
+‏    display:flex;
+‏    align-items:center;
+‏    gap:8px;
+  }
+‏  .logo::before{
+‏    content:"";
+‏    width:10px; height:10px;
+‏    border-radius:50%;
+‏    background:var(--gold);
+‏    box-shadow:0 0 14px var(--gold);
+  }
+
+‏  .nav{
+‏    display:flex;
+‏    align-items:center;
+‏    gap:6px;
+‏    flex-wrap:wrap;
+  }
+‏  .nav a{
+‏    display:flex;
+‏    align-items:center;
+‏    gap:7px;
+‏    color:var(--text);
+‏    text-decoration:none;
+‏    padding:8px 14px;
+‏    border-radius:12px;
+‏    font-size:.92rem;
+‏    font-weight:600;
+‏    transition:.25s;
+‏    border:1px solid transparent;
+  }
+‏  .nav a svg{ width:18px; height:18px; }
+‏  .nav a:hover{
+‏    background:rgba(245,185,66,0.12);
+‏    border-color:rgba(245,185,66,0.35);
+‏    color:var(--gold-2);
+‏    transform:translateY(-2px);
+  }
+‏  .nav a.tiktok:hover{ color:#69C9D0; border-color:rgba(105,201,208,.4); background:rgba(105,201,208,.1);}
+‏  .nav a.facebook:hover{ color:#4a90e2; border-color:rgba(74,144,226,.4); background:rgba(74,144,226,.1);}
+
+  /* ======================= الهيرو ======================= */
+‏  .hero{
+‏    min-height:100vh;
+‏    display:flex;
+‏    flex-direction:column;
+‏    justify-content:center;
+‏    align-items:center;
+‏    text-align:center;
+‏    padding:120px 20px 60px;
+‏    position:relative;
+‏    z-index:1;
+  }
+‏  .hero-tag{
+‏    font-size:.9rem;
+‏    letter-spacing:4px;
+‏    color:var(--muted);
+‏    margin-bottom:14px;
+‏    text-transform:uppercase;
+  }
+‏  .hero h1{
+‏    font-family:'Poppins',sans-serif;
+‏    font-weight:800;
+‏    font-size:clamp(3rem, 12vw, 8rem);
+‏    line-height:1;
+‏    letter-spacing:6px;
+‏    background:linear-gradient(180deg, #fff 0%, var(--gold) 55%, #b37b12 100%);
+‏    -webkit-background-clip:text;
+‏    background-clip:text;
+‏    color:transparent;
+‏    filter:drop-shadow(0 0 40px rgba(245,185,66,.35));
+  }
+‏  .hero-ar{
+‏    font-size:clamp(1.1rem,3vw,1.6rem);
+‏    font-weight:700;
+‏    margin-top:18px;
+‏    color:var(--gold-2);
+  }
+‏  .hero-sub{
+‏    color:var(--muted);
+‏    margin-top:10px;
+‏    font-size:.98rem;
+‏    letter-spacing:.5px;
+  }
+‏  .hero-line{
+‏    width:80px;
+‏    height:3px;
+‏    margin:26px auto 0;
+‏    background:linear-gradient(90deg,var(--purple),var(--gold));
+‏    border-radius:10px;
+  }
+‏  .scroll-hint{
+‏    position:absolute;
+‏    bottom:26px;
+‏    font-size:.8rem;
+‏    color:var(--muted);
+‏    animation:bounce 1.8s infinite;
+  }
+‏  @keyframes bounce{
+‏    0%,100%{ transform:translateY(0); }
+‏    50%    { transform:translateY(10px); }
+  }
+
+  /* ======================= القسم العام ======================= */
+‏  .wrap{
+‏    position:relative;
+‏    z-index:1;
+‏    max-width:1200px;
+‏    margin:0 auto;
+‏    padding:0 22px;
+  }
+
+‏  section{
+‏    padding:70px 0;
+‏    scroll-margin-top:90px;
+  }
+
+‏  .sec-head{
+‏    text-align:center;
+‏    margin-bottom:44px;
+  }
+‏  .sec-head .icon{
+‏    font-size:2.2rem;
+‏    display:block;
+‏    margin-bottom:6px;
+  }
+‏  .sec-head h2{
+‏    font-size:clamp(1.6rem,4vw,2.4rem);
+‏    font-weight:800;
+  }
+‏  .sec-head h2 span{
+‏    color:var(--gold);
+‏    font-family:'Poppins',sans-serif;
+‏    font-weight:600;
+‏    font-size:.62em;
+‏    display:inline-block;
+‏    margin-inline-start:10px;
+‏    opacity:.8;
+  }
+‏  .sec-head p{
+‏    color:var(--muted);
+‏    margin-top:8px;
+‏    font-size:.95rem;
+  }
+
+  /* ======================= قائمة الفئات (أزرار تحت بعض) ======================= */
+‏  .cat-menu{
+‏    display:flex;
+‏    flex-direction:column;
+‏    gap:16px;
+‏    max-width:520px;
+‏    margin:0 auto 20px;
+  }
+‏  .cat-btn{
+‏    display:flex;
+‏    align-items:center;
+‏    justify-content:space-between;
+‏    width:100%;
+‏    padding:16px 22px;
+‏    border-radius:16px;
+‏    background:var(--card);
+‏    border:1px solid var(--card-line);
+‏    color:var(--text);
+‏    font-family:inherit;
+‏    font-size:1.05rem;
+‏    font-weight:700;
+‏    cursor:pointer;
+‏    transition:.3s cubic-bezier(.2,.8,.2,1);
+‏    backdrop-filter:blur(10px);
+  }
+‏  .cat-btn .lbl{
+‏    display:flex;
+‏    align-items:center;
+‏    gap:12px;
+  }
+‏  .cat-btn .lbl .em{ font-size:1.4rem; }
+‏  .cat-btn .en{
+‏    font-family:'Poppins',sans-serif;
+‏    font-size:.78rem;
+‏    color:var(--muted);
+‏    font-weight:500;
+‏    letter-spacing:.5px;
+  }
+‏  .cat-btn .arrow{
+‏    color:var(--gold);
+‏    font-size:1.1rem;
+‏    transition:transform .3s;
+  }
+‏  .cat-btn:hover{
+‏    transform:translateX(-8px);
+‏    border-color:rgba(245,185,66,.45);
+‏    background:linear-gradient(90deg, rgba(245,185,66,.10), rgba(124,92,255,.08));
+‏    box-shadow:0 12px 30px -12px rgba(245,185,66,.4);
+  }
+‏  .cat-btn:hover .arrow{ transform:translateX(-6px); }
+
+  /* ======================= شبكة المنتجات ======================= */
+‏  .grid{
+‏    display:grid;
+‏    grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+‏    gap:22px;
+  }
+
+‏  .card{
+‏    background:var(--card);
+‏    border:1px solid var(--card-line);
+‏    border-radius:var(--radius);
+‏    overflow:hidden;
+‏    backdrop-filter:blur(12px);
+‏    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+‏    display:flex;
+‏    flex-direction:column;
+  }
+‏  .card:hover{
+‏    transform:translateY(-8px);
+‏    border-color:rgba(245,185,66,.5);
+‏    box-shadow:0 22px 50px -18px rgba(245,185,66,.45);
+  }
+‏  .card-img{
+‏    aspect-ratio:4/3;
+‏    overflow:hidden;
+‏    background:#12152a;
+  }
+‏  .card-img img{
+‏    width:100%;
+‏    height:100%;
+‏    object-fit:cover;
+‏    display:block;
+‏    transition:transform .5s;
+  }
+‏  .card:hover .card-img img{ transform:scale(1.08); }
+
+‏  .card-body{
+‏    padding:16px 16px 18px;
+‏    display:flex;
+‏    flex-direction:column;
+‏    gap:4px;
+  }
+‏  .card-name{
+‏    font-size:1.05rem;
+‏    font-weight:700;
+  }
+‏  .card-name-en{
+‏    font-family:'Poppins',sans-serif;
+‏    font-size:.78rem;
+‏    color:var(--muted);
+‏    letter-spacing:.4px;
+  }
+‏  .card-price{
+‏    margin-top:10px;
+‏    font-family:'Poppins',sans-serif;
+‏    font-weight:800;
+‏    font-size:1.25rem;
+‏    color:var(--gold);
+‏    display:flex;
+‏    align-items:baseline;
+‏    gap:6px;
+  }
+‏  .card-price .cur{
+‏    font-family:'Cairo',sans-serif;
+‏    font-size:.7rem;
+‏    color:var(--muted);
+‏    font-weight:600;
+  }
+
+  /* ======================= تأثير الظهور عند التمرير ======================= */
+‏  .reveal{
+‏    opacity:0;
+‏    transform:translateY(36px);
+‏    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+‏    transition-delay:calc(var(--i, 0) * 70ms);
+  }
+‏  .reveal.visible{
+‏    opacity:1;
+‏    transform:translateY(0);
+  }
+
+  /* ======================= سكشن الاتصال ======================= */
+‏  .contact-grid{
+‏    display:grid;
+‏    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+‏    gap:18px;
+‏    margin-top:10px;
+  }
+‏  .contact-card{
+‏    background:var(--card);
+‏    border:1px solid var(--card-line);
+‏    border-radius:16px;
+‏    padding:22px;
+‏    text-align:center;
+‏    text-decoration:none;
+‏    color:var(--text);
+‏    transition:.3s;
+‏    display:flex;
+‏    flex-direction:column;
+‏    align-items:center;
+‏    gap:10px;
+  }
+‏  .contact-card svg{ width:34px; height:34px; color:var(--gold); }
+‏  .contact-card h4{ font-size:1.05rem; }
+‏  .contact-card span{ font-size:.8rem; color:var(--muted); font-family:'Poppins',sans-serif; }
+‏  .contact-card:hover{
+‏    transform:translateY(-6px);
+‏    border-color:rgba(245,185,66,.45);
+‏    box-shadow:0 18px 40px -18px rgba(245,185,66,.4);
+  }
+
+  /* ======================= الفوتر ======================= */
+‏  footer{
+‏    position:relative;
+‏    z-index:1;
+‏    text-align:center;
+‏    padding:40px 20px 60px;
+‏    color:var(--muted);
+‏    font-size:.85rem;
+‏    border-top:1px solid rgba(255,255,255,0.06);
+‏    margin-top:40px;
+  }
+‏  footer strong{ color:var(--gold); font-family:'Poppins',sans-serif; letter-spacing:2px; }
+
+  /* ======================= موبايل ======================= */
+‏  @media (max-width:720px){
+‏    .header{ padding:10px 14px; }
+‏    .logo{ font-size:1.05rem; letter-spacing:2px; }
+‏    .nav a{ padding:7px 9px; font-size:.82rem; }
+‏    .nav a span.txt{ display:none; }
+‏    .nav a svg{ width:20px; height:20px; }
+‏    section{ padding:55px 0; }
+  }
+‏</style>
+‏</head>
+‏<body>
+
+<!-- شريط تقدم السكرول -->
+‏<div id="progress"></div>
+
+<!-- الخلفية المتحركة -->
+‏<div id="stars"></div>
+‏<div class="bg-blob blob-1" data-speed="0.18"></div>
+‏<div class="bg-blob blob-2" data-speed="0.30"></div>
+‏<div class="bg-blob blob-3" data-speed="0.12"></div>
+‏<div class="bg-blob blob-4" data-speed="0.24"></div>
+
+<!-- ======================= الهيدر ======================= -->
+‏<header class="header">
+‏  <nav class="nav">
+‏    <a href="#home" class="home">
+‏      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h6v-5h2v5h6v-8h3L12 3z"/></svg>
+‏      <span class="txt">الرئيسية</span>
+‏    </a>
+‏    <a href="#contact" class="contact">
+‏      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+‏      <span class="txt">اتصل بنا</span>
+‏    </a>
+‏    <a href="https://www.tiktok.com/@skyroof" target="_blank" rel="noopener" class="tiktok">
+‏      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+‏      <span class="txt">TikTok</span>
+‏    </a>
+‏    <a href="https://www.facebook.com/skyroof" target="_blank" rel="noopener" class="facebook">
+‏      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+‏      <span class="txt">Facebook</span>
+‏    </a>
+‏    <a href="https://maps.google.com/?q=SKYROOF" target="_blank" rel="noopener" class="map">
+‏      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+‏      <span class="txt">الموقع</span>
+‏    </a>
+‏  </nav>
+‏  <a href="#home" class="logo">SKYROOF</a>
+‏</header>
+
+<!-- ======================= الهيرو ======================= -->
+‏<section class="hero" id="home">
+‏  <div class="hero-tag">COFFEE • BREAKFAST • VIBES</div>
+‏  <h1>SKYROOF</h1>
+‏  <div class="hero-ar">قهوة بروح السماء ☕</div>
+‏  <div class="hero-sub">SKYROOF — Coffee under the stars</div>
+‏  <div class="hero-line"></div>
+‏  <div class="scroll-hint">انزل للأسفل ↓</div>
+‏</section>
+
+<!-- ======================= قائمة الفئات (أزرار تحت بعض) ======================= -->
+‏<div class="wrap">
+‏  <section id="menu">
+‏    <div class="sec-head">
+‏      <span class="icon">🍽️</span>
+‏      <h2>قائمتنا <span>Our Menu</span></h2>
+‏      <p>اضغط على أي فئة للانتقال إليها</p>
+‏    </div>
+
+‏    <div class="cat-menu">
+‏      <button class="cat-btn" data-target="breakfast">
+‏        <span class="lbl"><span class="em">🍳</span> الفطور <span class="en">Breakfast</span></span>
+‏        <span class="arrow">←</span>
+‏      </button>
+‏      <button class="cat-btn" data-target="juices">
+‏        <span class="lbl"><span class="em">🧃</span> العصائر <span class="en">Juices</span></span>
+‏        <span class="arrow">←</span>
+‏      </button>
+‏      <button class="cat-btn" data-target="cold">
+‏        <span class="lbl"><span class="em">🥤</span> العصائر الباردة <span class="en">Cold Drinks</span></span>
+‏        <span class="arrow">←</span>
+‏      </button>
+‏      <button class="cat-btn" data-target="hot">
+‏        <span class="lbl"><span class="em">🍕</span> الأكل الحار <span class="en">Hot Food</span></span>
+‏        <span class="arrow">←</span>
+‏      </button>
+‏      <button class="cat-btn" data-target="coffee">
+‏        <span class="lbl"><span class="em">☕</span> القهوة <span class="en">Coffee</span></span>
+‏        <span class="arrow">←</span>
+‏      </button>
+‏    </div>
+‏  </section>
+‏</div>
+
+<!-- ======================= الأقسام (تُملأ تلقائياً) ======================= -->
+‏<div class="wrap" id="sections-container"></div>
+
+<!-- ======================= الاتصال ======================= -->
+‏<div class="wrap">
+‏  <section id="contact">
+‏    <div class="sec-head">
+‏      <span class="icon">📞</span>
+‏      <h2>اتصل بنا <span>Contact Us</span></h2>
+‏      <p>تابعنا أو تواصل معنا</p>
+‏    </div>
+‏    <div class="contact-grid">
+‏      <a class="contact-card" href="tel:+218000000000">
+‏        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+‏        <h4>الهاتف</h4>
+‏        <span>Phone</span>
+‏      </a>
+‏      <a class="contact-card" href="https://www.tiktok.com/@skyroof" target="_blank" rel="noopener">
+‏        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+‏        <h4>تيك توك</h4>
+‏        <span>TikTok</span>
+‏      </a>
+‏      <a class="contact-card" href="https://www.facebook.com/skyroof" target="_blank" rel="noopener">
+‏        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+‏        <h4>فيسبوك</h4>
+‏        <span>Facebook</span>
+‏      </a>
+‏      <a class="contact-card" href="https://maps.google.com/?q=SKYROOF" target="_blank" rel="noopener">
+‏        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+‏        <h4>الموقع على الخريطة</h4>
+‏        <span>Google Maps</span>
+‏      </a>
+‏    </div>
+‏  </section>
+‏</div>
+
+‏<footer>
+‏  <strong>SKYROOF</strong><br>
+‏  © <span id="year"></span> — جميع الحقوق محفوظة / All Rights Reserved
+‏</footer>
+
+<!-- ======================= السكربت ======================= -->
+‏<script>
+/* =====================================================================
+   ✏️  هنا تعدل المنتجات بسهولة:
+‏   - name     : الاسم بالعربي
+‏   - nameEn   : الاسم بالإنجليزي
+‏   - price    : السعر (نص، مثال "12.000")
+‏   - img      : رابط الصورة (ضع رابط صورتك هنا)
+   ===================================================================== */
+‏const PRODUCTS = {
+
+‏  breakfast: [
+‏    { name:"فطور سكاي",     nameEn:"Sky Breakfast",   price:"15.000", img:"https://placehold.co/600x450/12152a/f5b942?text=Sky+Breakfast" },
+‏    { name:"أومليت",        nameEn:"Omelette",        price:"8.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Omelette" },
+‏    { name:"فول",           nameEn:"Foul",            price:"6.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Foul" },
+‏    { name:"جبنة وخبز",     nameEn:"Cheese & Bread",  price:"5.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Cheese" }
+  ],
+
+‏  juices: [
+‏    { name:"عصير برتقال",   nameEn:"Orange Juice",    price:"7.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Orange+Juice" },
+‏    { name:"عصير مانجو",    nameEn:"Mango Juice",     price:"8.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Mango+Juice" },
+‏    { name:"عصير فراولة",   nameEn:"Strawberry",      price:"8.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Strawberry" },
+‏    { name:"عصير كيوي",     nameEn:"Kiwi Juice",      price:"9.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Kiwi+Juice" }
+  ],
+
+‏  cold: [
+‏    { name:"آيس كوفي",      nameEn:"Iced Coffee",     price:"10.000", img:"https://placehold.co/600x450/12152a/f5b942?text=Iced+Coffee" },
+‏    { name:"موهيتو",        nameEn:"Mojito",          price:"9.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Mojito" },
+‏    { name:"ليموناضة",      nameEn:"Lemonade",        price:"7.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Lemonade" },
+‏    { name:"آيس تي",        nameEn:"Iced Tea",        price:"6.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Iced+Tea" }
+  ],
+
+‏  hot: [
+‏    { name:"بيتزا مارغريتا", nameEn:"Margherita Pizza", price:"18.000", img:"https://placehold.co/600x450/12152a/f5b942?text=Pizza" },
+‏    { name:"برغر لحم",       nameEn:"Beef Burger",      price:"16.000", img:"https://placehold.co/600x450/12152a/f5b942?text=Burger" },
+‏    { name:"شاورما",         nameEn:"Shawarma",         price:"12.000", img:"https://placehold.co/600x450/12152a/f5b942?text=Shawarma" },
+‏    { name:"بطاطا مقلية",    nameEn:"French Fries",     price:"6.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Fries" }
+  ],
+
+‏  coffee: [
+‏    { name:"إسبريسو",       nameEn:"Espresso",        price:"4.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Espresso" },
+‏    { name:"كابتشينو",      nameEn:"Cappuccino",      price:"7.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Cappuccino" },
+‏    { name:"لاتيه",         nameEn:"Latte",           price:"7.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Latte" },
+‏    { name:"قهوة تركية",    nameEn:"Turkish Coffee",  price:"5.000",  img:"https://placehold.co/600x450/12152a/f5b942?text=Turkish+Coffee" }
+  ]
+};
+
+/* ===== إعدادات الأقسام (يمكنك تعديل العنوان أو الأيقونة) ===== */
+‏const SECTIONS = [
+‏  { id:"breakfast", title:"الفطور",          titleEn:"Breakfast",   icon:"🍳" },
+‏  { id:"juices",    title:"العصائر",          titleEn:"Juices",      icon:"🧃" },
+‏  { id:"cold",      title:"العصائر الباردة",  titleEn:"Cold Drinks", icon:"🥤" },
+‏  { id:"hot",       title:"الأكل الحار",      titleEn:"Hot Food",    icon:"🍕" },
+‏  { id:"coffee",    title:"القهوة",           titleEn:"Coffee",      icon:"☕" }
+];
+
+/* ======================= بناء الأقسام والمنتجات ======================= */
+‏const container = document.getElementById('sections-container');
+
+‏SECTIONS.forEach(sec => {
+‏  const sectionEl = document.createElement('section');
+‏  sectionEl.id = sec.id;
+
+‏  const head = document.createElement('div');
+‏  head.className = 'sec-head reveal';
+‏  head.innerHTML = `
+‏    <span class="icon">${sec.icon}</span>
+‏    <h2>${sec.title} <span>${sec.titleEn}</span></h2>
+  `;
+
+‏  const grid = document.createElement('div');
+‏  grid.className = 'grid';
+‏  grid.id = 'grid-' + sec.id;
+
+‏  sectionEl.appendChild(head);
+‏  sectionEl.appendChild(grid);
+‏  container.appendChild(sectionEl);
+
+  /* منتجات هذا القسم */
+‏  (PRODUCTS[sec.id] || []).forEach((p, i) => {
+‏    const card = document.createElement('article');
+‏    card.className = 'card reveal';
+‏    card.style.setProperty('--i', i);
+‏    card.innerHTML = `
+‏      <div class="card-img">
+‏        <img loading="lazy" src="${p.img}" alt="${p.name}">
+‏      </div>
+‏      <div class="card-body">
+‏        <h3 class="card-name">${p.name}</h3>
+‏        <p class="card-name-en">${p.nameEn}</p>
+‏        <div class="card-price">${p.price} <span class="cur">د.ل</span></div>
+‏      </div>
+    `;
+‏    grid.appendChild(card);
+  });
+});
+
+/* ======================= أزرار الفئات → تمرير ناعم ======================= */
+‏document.querySelectorAll('.cat-btn').forEach(btn => {
+‏  btn.addEventListener('click', () => {
+‏    const target = document.getElementById(btn.dataset.target);
+‏    if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+
+/* ======================= نجوم متحركة ======================= */
+‏const starsEl = document.getElementById('stars');
+‏for (let i = 0; i < 130; i++){
+‏  const s = document.createElement('span');
+‏  const size = Math.random() * 1.6 + 0.4;
+‏  s.style.width  = size + 'px';
+‏  s.style.height = size + 'px';
+‏  s.style.left = Math.random() * 100 + '%';
+‏  s.style.top  = Math.random() * 100 + '%';
+‏  s.style.animationDelay = (Math.random() * 3.5) + 's';
+‏  s.style.opacity = Math.random() * 0.6 + 0.2;
+‏  starsEl.appendChild(s);
+}
+
+/* ======================= بارالاكس الخلفية عند السكرول ======================= */
+‏const blobs = document.querySelectorAll('.bg-blob');
+‏let ticking = false;
+
+‏function onScroll(){
+‏  const y = window.scrollY;
+
+  /* تحريك الفقاعات بسرعات مختلفة */
+‏  blobs.forEach(blob => {
+‏    const speed = parseFloat(blob.dataset.speed || 0.15);
+‏    blob.style.transform = `translate3d(0, ${y * speed}px, 0)`;
+  });
+
+  /* شريط التقدم */
+‏  const docH = document.documentElement.scrollHeight - window.innerHeight;
+‏  const p = docH > 0 ? (y / docH) * 100 : 0;
+‏  document.getElementById('progress').style.width = p + '%';
+
+‏  ticking = false;
+}
+
+‏window.addEventListener('scroll', () => {
+‏  if (!ticking){
+‏    requestAnimationFrame(onScroll);
+‏    ticking = true;
+  }
+‏}, { passive:true });
+
+/* ======================= ظهور العناصر عند التمرير ======================= */
+‏const observer = new IntersectionObserver((entries) => {
+‏  entries.forEach(entry => {
+‏    if (entry.isIntersecting){
+‏      entry.target.classList.add('visible');
+‏      observer.unobserve(entry.target);
+    }
+  });
+‏}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+‏document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ======================= السنة في الفوتر ======================= */
+‏document.getElementById('year').textContent = new Date().getFullYear();
+‏</script>
+‏</body>
+‏</html>
