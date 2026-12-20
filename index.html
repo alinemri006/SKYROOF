@@ -217,7 +217,7 @@
     to{ width:100%; }
   }
 
-  /* ================= OPTIMIZED BLOBS (no blur filter) ================= */
+  /* ================= BLOBS ================= */
   .bg-blob{
     position:fixed;
     border-radius:50%;
@@ -399,14 +399,6 @@
     height:.98em;
   }
 
-  .hero-tag{
-    font-size:.82rem;
-    letter-spacing:4px;
-    color:var(--muted);
-    margin-bottom:8px;
-    text-transform:uppercase;
-    font-family:'Poppins',sans-serif;
-  }
   .hero-ar{
     font-size:clamp(1.15rem,3.2vw,1.65rem);
     font-weight:800;
@@ -457,26 +449,6 @@
     background:linear-gradient(90deg,var(--red-2),var(--gold));
     border-radius:10px;
   }
-  .scroll-hint{
-    position:absolute;
-    bottom:22px;
-    font-size:.8rem;
-    color:var(--muted);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:6px;
-    animation:bounce 1.8s infinite;
-  }
-  .scroll-hint svg{
-    width:16px;
-    height:16px;
-    color:var(--gold);
-  }
-  @keyframes bounce{
-    0%,100%{ transform:translateY(0); }
-    50%    { transform:translateY(8px); }
-  }
 
   /* ================= LAYOUT ================= */
   .wrap{
@@ -507,11 +479,6 @@
     display:inline-block;
     margin-inline-start:8px;
     opacity:.9;
-  }
-  .sec-head p{
-    color:var(--muted);
-    margin-top:6px;
-    font-size:.92rem;
   }
 
   /* ================= CAT MENU ================= */
@@ -754,7 +721,7 @@
     letter-spacing:2px;
   }
 
-  /* ================= REVEAL (safer + faster) ================= */
+  /* ================= REVEAL ================= */
   .reveal{
     opacity:0;
     transform:translateY(18px);
@@ -803,7 +770,7 @@
 <!-- ================= SPLASH ================= -->
 <div id="splash">
   <div class="splash-title">SKYROOF</div>
-  <div class="splash-sub">مرحباً بك في سكاي روف — اضغط على البيتزا لتبدأ</div>
+  <div class="splash-sub">مرحباً بك في سكاي روف</div>
 
   <div class="pizza-stage" id="pizzaStage" role="button" tabindex="0" aria-label="اضغط على البيتزا">
     <div class="pizza-spinner">
@@ -934,14 +901,13 @@
     <canvas id="splashSmoke"></canvas>
   </div>
 
-  <div class="tap-hint">اضغط على البيتزا للخبز والدخول ⚡</div>
+  <div class="tap-hint">اضغط على البيتزا للدخول</div>
 
   <div class="login-box">
-    <p>جاري تجهيز المنيو... استعد! ⚡</p>
+    <p>جاري تجهيز المنيو...</p>
     <div class="progress-track">
       <div class="progress-fill"></div>
     </div>
-    <div class="en">Preparing your experience...</div>
   </div>
 </div>
 
@@ -1031,7 +997,6 @@
     </div>
   </div>
 
-  <div class="hero-tag">COFFEE • RESTAURANT • VIBES</div>
   <div class="hero-ar">قهوتك فوق الرووف</div>
   <div class="hero-sub">جنزور، حي الكويت</div>
 
@@ -1043,17 +1008,12 @@
   </div>
 
   <div class="hero-line"></div>
-  <div class="scroll-hint">
-    <span>انزل للأسفل</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-  </div>
 </section>
 
 <div class="wrap">
   <section id="menu">
     <div class="sec-head">
       <h2>قائمتنا <span>Our Menu</span></h2>
-      <p>اضغط على أي فئة للانتقال إليها</p>
     </div>
     <div class="cat-menu" id="cat-menu"></div>
   </section>
@@ -1065,7 +1025,6 @@
   <section id="contact">
     <div class="sec-head">
       <h2>اتصل بنا <span>Contact Us</span></h2>
-      <p>جنزور، حي الكويت — يومياً من 7 صباحاً حتى 1 ليلاً</p>
     </div>
     <div class="contact-grid">
       <a class="contact-card" href="tel:0946191918">
@@ -1094,12 +1053,12 @@
 
 <footer>
   <strong>SKYROOF</strong> — Coffee &amp; Restaurant<br>
-  جنزور، حي الكويت | يومياً 7:00 صباحاً – 1:00 ليلاً | الجمعة بعد صلاة الجمعة – 1:00 ليلاً<br>
-  © <span id="year"></span> جميع الحقوق محفوظة / All Rights Reserved
+  جنزور، حي الكويت<br>
+  © <span id="year"></span> SKYROOF
 </footer>
 
 <script>
-/* ================= SPLASH LOGIC (instant touch) ================= */
+/* ================= SPLASH LOGIC ================= */
 const splash = document.getElementById('splash');
 const pizzaStage = document.getElementById('pizzaStage');
 const pizzaDisc = pizzaStage.querySelector('.pizza-disc');
@@ -1111,7 +1070,6 @@ function startSplash() {
   splashStarted = true;
   splashCooking = true;
 
-  // instant visual feedback
   if (pizzaDisc && pizzaDisc.animate) {
     pizzaDisc.animate([
       { transform: 'scale(1)' },
@@ -1127,18 +1085,14 @@ function startSplash() {
     document.body.classList.remove('locked');
     window.scrollTo({ top: 0, behavior: 'instant' });
     splashCooking = false;
-    // recheck reveals after unlock
     checkReveal();
   }, 1500);
 }
 
-// pointerdown = fires the moment the finger touches (no click delay)
 pizzaStage.addEventListener('pointerdown', (e) => {
   if (e.isPrimary) startSplash();
 });
-// fallback for older browsers
 pizzaStage.addEventListener('click', startSplash);
-// keyboard support
 pizzaStage.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
@@ -1223,7 +1177,7 @@ const MENU = [
           { ar: "ألفريدو", en: "Alfredo" },
           { ar: "كواترو فورماجي", en: "Quattro Formaggi" },
           { ar: "فقع", en: "Mushroom" },
-          { ar: "كامبريت ميرال", en: "Camembert & Honey", note: "بارما، زيتون، عسل، وسمسم" },
+          { ar: "كامامبير ميرال", en: "Camembert & Honey", note: "بارما، زيتون، عسل، وسمسم" },
           { ar: "مكسيكان", en: "Mexicana" },
           { ar: "بيستو", en: "Pesto" },
           { ar: "سكاي روف", en: "Sky Roof" },
@@ -1261,7 +1215,7 @@ const MENU = [
           { ar: "معكرونة فواكه البحر", en: "Seafood" },
           { ar: "معكرونة قمبري", en: "Shrimp" },
           { ar: "مارينارا", en: "Marinara" },
-          { ar: "مارنا نورما", en: "alla Norma", note: "صلصة طماطم، جبنة، ريحان، باذنجان" },
+          { ar: "ألا نورما", en: "alla Norma", note: "صلصة طماطم، جبنة، ريحان، باذنجان" },
           { ar: "فيردي", en: "Verde", note: "صلصة طماطم، أفوكادو، جبنة، ريحان" },
           { ar: "ألفريدو", en: "Alfredo", note: "صلصة ألفريدو، دجاج، فقع" },
           { ar: "بيستو", en: "Pesto", note: "صلصة بيستو، دجاج، فقع، بارميجانو" },
@@ -1282,7 +1236,7 @@ const MENU = [
         title: "بانوزو",
         titleEn: "PANUOZZO",
         items: [
-          { ar: "رجاج", en: "Chicken", note: "جبنة موزاريلا، خضروات، صوص الثوم" },
+          { ar: "دجاج", en: "Chicken", note: "جبنة موزاريلا، خضروات، صوص الثوم" },
           { ar: "مفروم", en: "Minced Beef", note: "جبنة موزاريلا، خضروات، صوص الثوم" },
           { ar: "تن", en: "Tuna", note: "جبنة موزاريلا، خضروات، صوص الثوم" },
           { ar: "لحم", en: "Beef" },
@@ -1294,7 +1248,7 @@ const MENU = [
         title: "بورتافوليو",
         titleEn: "PORTAFOGLIO",
         items: [
-          { ar: "رجاج", en: "Chicken", note: "جبنة موزاريلا، صوص بيستو، جرجير" },
+          { ar: "دجاج", en: "Chicken", note: "جبنة موزاريلا، صوص بيستو، جرجير" },
           { ar: "مفروم", en: "Minced Beef", note: "جبنة موزاريلا، صوص، جرجير" },
           { ar: "جامبو", en: "Jumbo Shrimp", note: "جبنة موزاريلا، صوص، جرجير" },
           { ar: "لحم بقر", en: "Beef" },
@@ -1306,7 +1260,7 @@ const MENU = [
         title: "بوتشا",
         titleEn: "PUCCIA",
         items: [
-          { ar: "رجاج مشوي", en: "Grilled Chicken" },
+          { ar: "دجاج مشوي", en: "Grilled Chicken" },
           { ar: "لحم مفروم", en: "Minced Beef" },
           { ar: "لحم حار", en: "Spicy Beef" },
           { ar: "تونة", en: "Tuna" }
@@ -1316,7 +1270,7 @@ const MENU = [
         title: "كالزوني",
         titleEn: "CALZONE",
         items: [
-          { ar: "رجاج", en: "Chicken", note: "صلصة طماطم، جبنة موزاريلا" },
+          { ar: "دجاج", en: "Chicken", note: "صلصة طماطم، جبنة موزاريلا" },
           { ar: "مفروم", en: "Minced Beef", note: "صلصة طماطم، جبنة موزاريلا" },
           { ar: "قمبري", en: "Shrimp" },
           { ar: "فواكه البحر", en: "Seafood" }
@@ -1334,7 +1288,7 @@ const MENU = [
         title: "كريب مالح",
         titleEn: "SAVORY CRÊPES",
         items: [
-          { ar: "رجاج", en: "Chicken" },
+          { ar: "دجاج", en: "Chicken" },
           { ar: "تونة", en: "Tuna" },
           { ar: "4 أجبان", en: "Four Cheese" },
           { ar: "لحم مفروم", en: "Minced Beef" },
@@ -1347,7 +1301,7 @@ const MENU = [
         title: "شاو",
         titleEn: "SHAW",
         items: [
-          { ar: "رجاج", en: "Chicken", note: "صلصة ألفريدو، جبنة موزاريلا" },
+          { ar: "دجاج", en: "Chicken", note: "صلصة ألفريدو، جبنة موزاريلا" },
           { ar: "مفروم", en: "Minced Beef", note: "صلصة طماطم، جبنة موزاريلا" },
           { ar: "تن", en: "Tuna", note: "صوص، جبنة موزاريلا، جرجير" }
         ]
@@ -1510,7 +1464,7 @@ const MENU = [
       },
       {
         title: "الشوكولاتة",
-        titleEn: "SNACKS",
+        titleEn: "CHOCOLATE",
         items: [
           { ar: "كندر هاي ميكو", en: "Kinder Happy" },
           { ar: "كندر ماكسي", en: "Kinder Maxi" },
@@ -1583,12 +1537,7 @@ const MENU = [
           { ar: "كندر", en: "Kinder" }
         ]
       }
-    ],
-    extraNote: {
-      title: "قهوتك فوق الرووف",
-      en: "SKY ROOF",
-      text: "يومياً من 7 صباحاً إلى 1 ليلاً"
-    }
+    ]
   },
   {
     id: "cold",
@@ -1713,7 +1662,7 @@ document.querySelectorAll('.cat-btn').forEach(btn => {
   });
 });
 
-/* ================= ROBUST REVEAL (observer + scroll fallback) ================= */
+/* ================= ROBUST REVEAL ================= */
 const revealEls = Array.from(document.querySelectorAll('.reveal'));
 
 const revealObserver = new IntersectionObserver((entries) => {
@@ -1725,12 +1674,11 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, {
   threshold: 0,
-  rootMargin: '250px 0px 250px 0px'   // fires 250px BEFORE entering → snappy feel
+  rootMargin: '250px 0px 250px 0px'
 });
 
 revealEls.forEach(el => revealObserver.observe(el));
 
-// Fallback: catch anything observer missed (iOS momentum scroll etc.)
 function checkReveal() {
   const vh = window.innerHeight;
   const margin = 250;
@@ -1790,7 +1738,7 @@ const flyObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.menu-section').forEach(sec => flyObserver.observe(sec));
 
-/* ================= SCROLL HANDLER (throttled with rAF) ================= */
+/* ================= SCROLL HANDLER ================= */
 const progressBar = document.getElementById('progress');
 let ticking = false;
 
@@ -1806,7 +1754,6 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-/* Initial reveal pass (catches anything in view on load) */
 checkReveal();
 setTimeout(checkReveal, 300);
 
