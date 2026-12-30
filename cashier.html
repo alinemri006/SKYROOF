@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كاشير SKYROOF</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#120507;color:#f8eed9;margin:0;padding:16px}
+h1{color:#e6b84c;font-size:1.3rem}
+#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.o{border:2px solid #e6b84c;border-radius:14px;padding:12px;background:#26090e}
+.o.seen{border-color:#555;opacity:.8}
+.o h2{margin:0 0 6px}
+input,button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #e6b84c;margin:4px 0}
+button{background:#e6b84c;color:#2a070b;font-weight:700;cursor:pointer}
+</style></head><body>
+<h1>طلبات SKYROOF</h1>
+<form id="login"><input id="em" type="email" placeholder="الإيميل"> <input id="pw" type="password" placeholder="كلمة السر"> <button>دخول وتشغيل الصوت</button></form>
+<p id="msg"></p><div id="list"></div>
+<script src="config.js"></script>
+<script>
+let token='', refresh='', ctx, known=new Set();
+const $=id=>document.getElementById(id), live=!!DB_URL;
+if(!live) $('msg').textContent='وضع تجربة: تظهر طلبات هذا الجهاز فقط. اضغط الزر للبدء.';
+$('login').onsubmit=async e=>{
+  e.preventDefault(); ctx=new AudioContext();
+  if(live){
+    const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+API_KEY,{method:'POST',body:JSON.stringify({email:$('em').value,password:$('pw').value,returnSecureToken:true})});
+    const d=await r.json(); if(!r.ok){$('msg').textContent='الدخول ما نجحش';return}
+    token=d.idToken; refresh=d.refreshToken;
+    setInterval(async()=>{const x=await (await fetch('https://securetoken.googleapis.com/v1/token?key='+API_KEY,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:refresh})})).json(); if(x.id_token)token=x.id_token},45*60000);
+  }
+  $('login').hidden=true; tick(); setInterval(tick,4000);
+};
+function beep(){const o=ctx.createOscillator();o.connect(ctx.destination);o.frequency.value=880;o.start();o.stop(ctx.currentTime+.4)}
+async function mark(id,status){
+  if(live) await fetch(`${DB_URL}/orders/${id}/status.json?auth=${token}`,{method:'PUT',body:JSON.stringify(status)});
+  else{const a=JSON.parse(localStorage.getItem('skyDemo')||'{}');a[id].status=status;localStorage.setItem('skyDemo',JSON.stringify(a))}
+  tick();
+}
+function el(tag,text){const e=document.createElement(tag);e.textContent=text||'';return e}
+async function tick(){
+  let data;
+  try{
+    if(live){const r=await fetch(`${DB_URL}/orders.json?auth=${token}`);if(!r.ok)throw 0;data=await r.json()}
+    else data=JSON.parse(localStorage.getItem('skyDemo')||'{}');
+  }catch(e){$('msg').textContent='الاتصال مقطوع أو الحساب ما عندهش صلاحية';return}
+  if(live)$('msg').textContent='';
+  const rows=Object.entries(data||{}).filter(([,o])=>o.status==='new'||o.status==='seen').sort((a,b)=>a[1].time-b[1].time);
+  $('list').replaceChildren(...rows.map(([id,o])=>{
+    const key=id+o.time; if(!known.has(key)){known.add(key);beep()}
+    const d=el('div'); d.className='o '+o.status;
+    d.append(el('h2','طاولة '+String(o.table).padStart(2,'0')),el('small',new Date(o.time).toLocaleTimeString('ar-LY')));
+    Object.values(o.items||{}).forEach(l=>{
+      const extra=[l.size,l.removed&&'بدون: '+Object.values(l.removed).join('، '),l.added&&'زيادة: '+Object.values(l.added).join('، '),l.note].filter(Boolean).join(' | ');
+      d.append(el('p',`• ${l.group} ${l.name}${extra?' ('+extra+')':''}`));
+    });
+    const b=el('button',o.status==='new'?'استلمت':'تم التقديم');b.onclick=()=>mark(id,o.status==='new'?'seen':'done');d.append(b);
+    return d;
+  }));
+  if(!rows.length)$('list').append(el('p','ما فيش طلبات توا'));
+}
+</script></body></html>
