@@ -1,4 +1,3 @@
-// عبّي القيم الثلاثة من Firebase (الطريقة في ملف «طريقة-التشغيل»)
-const DB_URL = "";      // مثال: https://skyroof-default-rtdb.firebaseio.com
-const API_KEY = "";     // Web API Key
+const DB_URL = "https://skyroof-11ff3-default-rtdb.europe-west1.firebasedatabase.app";
+const API_KEY = "AIzaSyBIYvx6DXHn0khQ441G53JqzcxqfLx2w5A";
 const TABLES = 50;
